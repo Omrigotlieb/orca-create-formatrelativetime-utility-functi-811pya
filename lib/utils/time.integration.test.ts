@@ -124,6 +124,14 @@ describe('formatRelativeTime — integration tests', () => {
       expect(resultEn.length).toBeGreaterThan(0);
       expect(resultDe.length).toBeGreaterThan(0);
     });
+
+    it('should localize relative times correctly in German', () => {
+      const date = dateOffset(-5 * MINUTE);
+      const result = formatRelativeTime(date, { locale: 'de' });
+      // German: "vor 5 Minuten"
+      expect(result).toContain('5');
+      expect(result).not.toBe('5 minutes ago');
+    });
   });
 
   // ──────────────────────────────────────────────────

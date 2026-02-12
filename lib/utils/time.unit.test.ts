@@ -242,6 +242,18 @@ describe('formatRelativeTime', () => {
       expect(formatRelativeTime(new Date('invalid'))).toBe('Invalid date');
     });
 
+    it('should return "Invalid date" when given an empty string', () => {
+      expect(formatRelativeTime('')).toBe('Invalid date');
+    });
+
+    it('should return "Invalid date" when given Infinity', () => {
+      expect(formatRelativeTime(Infinity)).toBe('Invalid date');
+    });
+
+    it('should return "Invalid date" when given -Infinity', () => {
+      expect(formatRelativeTime(-Infinity)).toBe('Invalid date');
+    });
+
     it('should handle the exact boundary between "just now" and "1 minute ago"', () => {
       const date = dateOffset(-60 * SECOND);
       expect(formatRelativeTime(date)).toBe('1 minute ago');
@@ -255,6 +267,17 @@ describe('formatRelativeTime', () => {
     it('should handle the exact boundary between "yesterday" and "2 days ago"', () => {
       const date = dateOffset(-48 * HOUR);
       expect(formatRelativeTime(date)).toBe('2 days ago');
+    });
+
+    it('should handle the exact boundary between hours and "yesterday"', () => {
+      const date = dateOffset(-24 * HOUR);
+      expect(formatRelativeTime(date)).toBe('yesterday');
+    });
+
+    it('should handle the exact boundary between days and formatted date', () => {
+      // 6 days + 23 hours + 59 minutes = still "6 days ago"
+      const date = dateOffset(-(6 * DAY + 23 * HOUR + 59 * MINUTE));
+      expect(formatRelativeTime(date)).toBe('6 days ago');
     });
   });
 
